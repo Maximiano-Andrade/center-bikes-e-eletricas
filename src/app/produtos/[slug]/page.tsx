@@ -182,17 +182,22 @@ async function ProductContent({ params }: ProductPageProps) {
             <h1>{product.name}</h1>
             <p className="product-detail-description">{product.description}</p>
 
-            <div className="product-detail-price">
-              <span>Preço</span>
-              <div className="product-detail-price-values">
-                {product.oldPrice && <del>{product.oldPrice}</del>}
-                <strong>{product.price}</strong>
+            <div className="product-detail-offer">
+              <div className="product-detail-price">
+                <span>Preço</span>
+                <div className="product-detail-price-values">
+                  {product.oldPrice && <del>{product.oldPrice}</del>}
+                  <strong>{product.price}</strong>
+                </div>
               </div>
+              <Link
+                className="button button-dark product-action-button"
+                href="/#contato"
+              >
+                Fale com a equipe <ArrowIcon />
+              </Link>
             </div>
 
-            <Link className="button button-dark" href="/#contato">
-              Fale com a equipe <ArrowIcon />
-            </Link>
             <p className="product-detail-note">
               Consulte condições e disponibilidade diretamente com a loja.
             </p>

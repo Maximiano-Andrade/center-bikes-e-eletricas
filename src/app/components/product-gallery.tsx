@@ -18,10 +18,22 @@ export default function ProductGallery({
   variants,
 }: ProductGalleryProps) {
   const [selectedVariant, setSelectedVariant] = useState(variants[0]);
+  const [selectedImage, setSelectedImage] = useState(
+    variants[0]?.galleryImages?.[0] ?? variants[0]?.image ?? "",
+  );
 
   if (!selectedVariant) {
     return null;
   }
+
+  const galleryImages = selectedVariant.galleryImages ?? [selectedVariant.image];
+  const selectedImageIndex = galleryImages.indexOf(selectedImage);
+  const navigateImage = (direction: -1 | 1) => {
+    const currentIndex = selectedImageIndex < 0 ? 0 : selectedImageIndex;
+    const nextIndex =
+      (currentIndex + direction + galleryImages.length) % galleryImages.length;
+    setSelectedImage(galleryImages[nextIndex]);
+  };
 
   return (
     <div className="product-gallery">
@@ -30,24 +42,62 @@ export default function ProductGallery({
         style={{ backgroundColor: surface, position: "relative" }}
       >
         {badge && <span className="product-badge">{badge}</span>}
-        {variants.map((variant, index) => {
-          const isSelected = selectedVariant.image === variant.image;
-          return (
-            <Image
-              className={
-                isSelected ? "product-detail-photo active" : "product-detail-photo"
-              }
-              src={variant.image}
-              alt={isSelected ? `${productName} na cor ${variant.name}` : ""}
-              aria-hidden={!isSelected}
-              fill
-              key={variant.image}
-              sizes="(max-width: 760px) 100vw, 50vw"
-              priority={index === 0}
-            />
-          );
-        })}
+        <Image
+          className="product-detail-photo active"
+          src={selectedImage}
+          alt={`${productName} na cor ${selectedVariant.name}`}
+          fill
+          sizes="(max-width: 760px) 100vw, 50vw"
+          priority
+        />
+        {galleryImages.length > 1 && (
+          <>
+            <button
+              className="product-gallery-arrow product-gallery-arrow-previous"
+              type="button"
+              aria-label="Imagem anterior"
+              onClick={() => navigateImage(-1)}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              className="product-gallery-arrow product-gallery-arrow-next"
+              type="button"
+              aria-label="Próxima imagem"
+              onClick={() => navigateImage(1)}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </>
+        )}
       </div>
+
+      {galleryImages.length > 1 && (
+        <div
+          className="product-gallery-thumbnails"
+          role="group"
+          aria-label={`Outras imagens da scooter ${selectedVariant.name}`}
+        >
+          {galleryImages.map((image, index) => (
+            <button
+              className="product-gallery-thumbnail"
+              type="button"
+              key={image}
+              aria-label={`Ver imagem ${index + 1} da scooter ${selectedVariant.name}`}
+              aria-pressed={selectedImage === image}
+              onClick={() => setSelectedImage(image)}
+            >
+              <span>
+                <Image src={image} alt="" fill sizes="72px" />
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="product-color-picker">
         <p className="product-color-picker-heading" aria-live="polite">
@@ -66,7 +116,10 @@ export default function ProductGallery({
               key={variant.image}
               aria-label={`Selecionar cor ${variant.name}`}
               aria-pressed={selectedVariant.image === variant.image}
-              onClick={() => setSelectedVariant(variant)}
+              onClick={() => {
+                setSelectedVariant(variant);
+                setSelectedImage(variant.galleryImages?.[0] ?? variant.image);
+              }}
             >
               <span
                 className="product-color-option-image"

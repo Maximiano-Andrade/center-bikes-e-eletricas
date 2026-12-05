@@ -69,7 +69,6 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="store-product-content">
-        <p className="store-product-category">{product.category}</p>
         <h3 className="store-product-title">
           <Link href={href}>{product.name}</Link>
         </h3>
@@ -121,7 +120,7 @@ function ProductCard({ product }: { product: Product }) {
             <span>Preço</span>
             <strong>{product.price}</strong>
           </div>
-          <Link className="store-product-cta" href={href}>
+          <Link className="store-product-cta product-action-button" href={href}>
             Ver produto <ArrowIcon diagonal />
           </Link>
         </div>
@@ -214,50 +213,54 @@ export default function Home() {
         <div><span className="benefit-symbol">✳</span><span>Seu ritmo, suas regras</span></div>
       </section>
 
-      <section className="catalog section-shell" id="modelos">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow"><span /> Catálogo</p>
-            <h2>Scooters elétricas</h2>
+      <section className="catalog" id="modelos">
+        <div className="section-shell">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow"><span /> Catálogo</p>
+              <h2>Scooters elétricas</h2>
+            </div>
+            <p className="section-intro">
+              Compare modelos, cores e autonomia para encontrar a scooter certa
+              para o seu dia a dia.
+            </p>
           </div>
-          <p className="section-intro">
-            Compare modelos, cores e autonomia para encontrar a scooter certa
-            para o seu dia a dia.
-          </p>
-        </div>
 
-        <div className="catalog-toolbar">
-          <div className="category-tabs" role="group" aria-label="Filtrar por categoria">
-            {catalogCategories.map((category) => (
-              <button
-                className={
-                  selectedCategory === category
-                    ? "category-tab active"
-                    : "category-tab"
-                }
-                type="button"
-                key={category}
-                aria-pressed={selectedCategory === category}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
+          <div className="catalog-toolbar">
+            <div className="category-tabs" role="group" aria-label="Filtrar por categoria">
+              {catalogCategories.map((category) => (
+                <button
+                  className={
+                    selectedCategory === category
+                      ? "category-tab active"
+                      : "category-tab"
+                  }
+                  type="button"
+                  key={category}
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            <span className="product-count">
+              {visibleProducts.length}{" "}
+              {visibleProducts.length === 1 ? "modelo" : "modelos"}
+            </span>
+          </div>
+
+          <div className="product-grid">
+            {visibleProducts.map((product) => (
+              <ProductCard product={product} key={product.id} />
             ))}
           </div>
-          <span className="product-count">
-            {visibleProducts.length}{" "}
-            {visibleProducts.length === 1 ? "modelo" : "modelos"}
-          </span>
-        </div>
-
-        <div className="product-grid">
-          {visibleProducts.map((product) => (
-            <ProductCard product={product} key={product.id} />
-          ))}
-        </div>
-        <div className="catalog-foot">
-          <span>Não sabe qual escolher? A gente te ajuda.</span>
-          <a href="#contato" className="underlined-link">Converse com um especialista <ArrowIcon diagonal /></a>
+          <div className="catalog-foot">
+            <span>Não sabe qual escolher? A gente te ajuda.</span>
+            <a href="#contato" className="underlined-link">
+              Converse com um especialista <ArrowIcon diagonal />
+            </a>
+          </div>
         </div>
       </section>
 

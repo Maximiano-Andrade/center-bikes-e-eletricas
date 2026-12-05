@@ -2,6 +2,7 @@ export type ProductColorVariant = {
   name: string;
   swatch: string;
   image: string;
+  galleryImages?: string[];
 };
 
 export type Product = {
@@ -237,6 +238,162 @@ export const products: Product[] = [
       { label: "Farol", value: "Full LED" },
       { label: "Painel", value: "LED" },
       { label: "Autonomia por carga", value: "40 a 60 km" },
+    ],
+  },
+  {
+    id: 8,
+    slug: "scooter-eletrica-jet-1000w",
+    name: "Scooter elétrica Jet 1000W",
+    category: "Premium",
+    description:
+      "Potência de 1000 W, bateria de lítio 60 V e recursos para mais praticidade no dia a dia.",
+    power: "1000 W",
+    range: "40 a 60 km",
+    speed: "32 km/h",
+    price: "R$ 2.000",
+    color: "#555c55",
+    surface: "#ffffff",
+    image:
+      "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-lateral.jpg",
+    showInCatalog: true,
+    colorVariants: [
+      {
+        name: "Azul",
+        swatch: "#1457b7",
+        image:
+          "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-lateral.jpg",
+        galleryImages: [
+          "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-lateral.jpg",
+          "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-detalhe-traseira.jpg",
+          "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-bateria.jpg",
+        ],
+      },
+      {
+        name: "Preta",
+        swatch: "#242629",
+        image:
+          "/imagens-produtos/scooter-eletrica-jet-1000w/jet-preta-lateral.jpg",
+      },
+    ],
+    specifications: [
+      { label: "Potência", value: "1000 W" },
+      { label: "Bateria", value: "Lítio 60 V" },
+      { label: "Velocidade máxima", value: "32 km/h" },
+      { label: "Freios", value: "Disco dianteiro e traseiro" },
+      { label: "Sistema de alarme", value: "Sim" },
+      { label: "Sistema de ré", value: "Sim" },
+      { label: "Farol", value: "Full LED" },
+      { label: "Painel", value: "LED" },
+      { label: "Cartão NFC", value: "Sim" },
+      { label: "Pulseira NFC", value: "Sim" },
+      { label: "Entrada USB", value: "Para carregar o celular" },
+      { label: "Autonomia por carga", value: "40 a 60 km" },
+    ],
+  },
+  {
+    id: 9,
+    slug: "triciclo-eletrico-big-tri-1000w",
+    name: "Triciclo elétrico BIG TRI 1000W",
+    category: "Compactas",
+    description:
+      "Triciclo elétrico com espaço para até 3 pessoas, baú e bateria de lítio 60 V 20 Ah.",
+    power: "1000 W",
+    range: "A consultar",
+    speed: "A consultar",
+    price: "R$ 7.000",
+    color: "#242629",
+    surface: "#e5e9df",
+    image:
+      "/imagens-produtos/triciclo-eletrico-big-tri-1000w/big-tri-preto-banco-bege.jpg",
+    showInCatalog: true,
+    colorVariants: [
+      {
+        name: "Preto com banco bege",
+        swatch: "linear-gradient(135deg, #242629 0 57%, #e8ddc1 57%)",
+        image:
+          "/imagens-produtos/triciclo-eletrico-big-tri-1000w/big-tri-preto-banco-bege.jpg",
+      },
+      {
+        name: "Cinza com banco marrom",
+        swatch: "linear-gradient(135deg, #9aa1a4 0 57%, #98664f 57%)",
+        image:
+          "/imagens-produtos/triciclo-eletrico-big-tri-1000w/big-tri-cinza-banco-marrom.jpg",
+      },
+    ],
+    specifications: [
+      { label: "Potência", value: "1000 W" },
+      { label: "Bateria", value: "Lítio 60 V 20 Ah" },
+      { label: "Carregador", value: "Bivolt, incluso" },
+      { label: "Capacidade", value: "Até 3 pessoas" },
+      { label: "Rodas", value: "10'' de liga leve" },
+      { label: "Pneu", value: "10'' 3.00" },
+      { label: "Cadeirinha de criança", value: "Sim" },
+      { label: "Carga máxima", value: "180 kg" },
+      { label: "Acelerador", value: "De punho" },
+      { label: "Baú", value: "Sim" },
+      { label: "Setas, farol e buzina", value: "Sim" },
+      { label: "Seletor de velocidade", value: "Sim" },
+      { label: "Tempo estimado de carga", value: "5 a 6 horas" },
+      { label: "Alarme antifurto", value: "Trava as rodas ao disparar" },
+      { label: "Painel", value: "Digital" },
+      { label: "Marcha ré", value: "Sim" },
+      { label: "Velocidade máxima", value: "A consultar" },
+      { label: "Autonomia por carga", value: "A consultar" },
+      { label: "Retrovisores", value: "Sim" },
+      { label: "Trava de guidão", value: "Sim" },
+    ],
+  },
+  {
+    id: 10,
+    slug: "scooter-eletrica-yoo-y200-350w",
+    name: "YOO Y200 350W",
+    category: "Urbanas",
+    description:
+      "Scooter elétrica de 350 W, autonomia de 25 a 30 km por carga e cesta dianteira.",
+    power: "350 W",
+    range: "25 a 30 km",
+    speed: "A consultar",
+    price: "R$ 2.500",
+    color: "#242629",
+    surface: "#e5e9df",
+    image:
+      "/imagens-produtos/scooter-eletrica-yoo-y200-350w/yoo-y200-preta-faixa-laranja.jpg",
+    showInCatalog: true,
+    colorVariants: [
+      {
+        name: "Preta com detalhe laranja",
+        swatch: "linear-gradient(135deg, #242629 0 58%, #f28a13 58%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-yoo-y200-350w/yoo-y200-preta-faixa-laranja.jpg",
+      },
+      {
+        name: "Preta com detalhe azul",
+        swatch: "linear-gradient(135deg, #242629 0 58%, #32dfe3 58%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-yoo-y200-350w/yoo-y200-preta-faixa-azul.jpg",
+      },
+      {
+        name: "Preta com detalhe vermelho",
+        swatch: "linear-gradient(135deg, #242629 0 58%, #ef3c45 58%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-yoo-y200-350w/yoo-y200-preta-faixa-vermelha.jpg",
+      },
+      {
+        name: "Preta com detalhe amarelo",
+        swatch: "linear-gradient(135deg, #242629 0 58%, #e9df11 58%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-yoo-y200-350w/yoo-y200-preta-faixa-amarela.jpg",
+      },
+    ],
+    specifications: [
+      { label: "Potência", value: "350 W" },
+      { label: "Carregador", value: "Bivolt" },
+      { label: "Iluminação", value: "LED" },
+      { label: "Velocidade máxima", value: "A consultar" },
+      { label: "Autonomia por carga", value: "25 a 30 km" },
+      { label: "Chave reserva", value: "Sim" },
+      { label: "Painel", value: "LED" },
+      { label: "Cesta dianteira", value: "Sim" },
     ],
   },
 ];
