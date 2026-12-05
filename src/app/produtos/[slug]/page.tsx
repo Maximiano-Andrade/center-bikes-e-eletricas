@@ -1,0 +1,202 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ScooterArt from "../../components/scooter-art";
+import { products } from "../../products";
+
+const storeMapUrl = "https://maps.app.goo.gl/dibtLbHpZtXDd39cA";
+
+type ProductPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return products.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+
+  if (!product) {
+    return { title: "Produto não encontrado | Center Bikes" };
+  }
+
+  return {
+    title: `${product.name} | Center Bikes Elétricas`,
+    description: `${product.description} Potência ${product.power}, autonomia ${product.range} e velocidade de ${product.speed}.`,
+  };
+}
+
+function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      className={diagonal ? "arrow-diagonal" : undefined}
+    >
+      <path
+        d={diagonal ? "M7 17 17 7M7 7h10v10" : "M4 12h15m-6-6 6 6-6 6"}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default async function ProductPage({ params }: ProductPageProps) {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+
+  if (!product) {
+    notFound();
+  }
+
+  return (
+    <main className="product-page">
+      <header className="site-header">
+        <Link
+          className="brand"
+          href="/"
+          aria-label="Center Bikes Elétricas - página inicial"
+        >
+          <Image
+            className="brand-logo"
+            src="/logo.jpg"
+            alt=""
+            width={96}
+            height={96}
+          />
+          <span className="brand-name">
+            CENTER BIKES
+            <small>ELÉTRICAS</small>
+          </span>
+        </Link>
+        <nav className="main-nav" aria-label="Navegação principal">
+          <Link href="/#modelos">Modelos</Link>
+          <Link href="/sobre">Sobre a loja</Link>
+        </nav>
+        <div className="header-actions">
+          <Link className="header-contact" href="/#contato">
+            Fale com a gente <ArrowIcon diagonal />
+          </Link>
+        </div>
+      </header>
+
+      <section className="product-detail-shell">
+        <nav className="product-breadcrumbs" aria-label="Você está em">
+          <Link href="/#modelos">Scooters</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{product.name}</span>
+        </nav>
+
+        <div className="product-detail-layout">
+          <div
+            className="product-detail-visual"
+            style={{ backgroundColor: product.surface }}
+          >
+            {product.badge && (
+              <span className="product-badge">{product.badge}</span>
+            )}
+            <div className="product-detail-art">
+              <ScooterArt color={product.color} />
+            </div>
+          </div>
+
+          <div className="product-detail-copy">
+            <p className="eyebrow">
+              <span /> {product.category}
+            </p>
+            <h1>{product.name}</h1>
+            <p className="product-detail-description">{product.description}</p>
+
+            <div className="product-detail-price">
+              <div>
+                <span>Preço</span>
+                {product.oldPrice && <del>{product.oldPrice}</del>}
+              </div>
+              <strong>{product.price}</strong>
+            </div>
+
+            <Link className="button button-dark" href="/#contato">
+              Fale com a equipe <ArrowIcon />
+            </Link>
+            <p className="product-detail-note">
+              Consulte condições e disponibilidade diretamente com a loja.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="product-specifications">
+        <div className="product-specifications-inner">
+          <div className="product-specifications-heading">
+            <p className="eyebrow">
+              <span /> FICHA DO MODELO
+            </p>
+            <h2>Informações para escolher melhor.</h2>
+            <p>Compare os principais dados deste modelo.</p>
+          </div>
+          <dl className="product-specifications-list">
+            <div>
+              <dt>Potência</dt>
+              <dd>{product.power}</dd>
+            </div>
+            <div>
+              <dt>Autonomia</dt>
+              <dd>{product.range}</dd>
+            </div>
+            <div>
+              <dt>Velocidade</dt>
+              <dd>{product.speed}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="product-page-next">
+        <p>Quer comparar com outros modelos?</p>
+        <Link className="text-link" href="/#modelos">
+          Ver todos os modelos <ArrowIcon diagonal />
+        </Link>
+      </section>
+
+      <footer className="site-footer">
+        <Link
+          className="brand footer-brand"
+          href="/"
+          aria-label="Center Bikes Elétricas - página inicial"
+        >
+          <Image
+            className="brand-logo"
+            src="/logo.jpg"
+            alt=""
+            width={96}
+            height={96}
+          />
+          <span className="brand-name">
+            CENTER BIKES
+            <small>ELÉTRICAS</small>
+          </span>
+        </Link>
+        <p>{product.name}</p>
+        <nav className="footer-links" aria-label="Links da loja">
+          <Link href="/#modelos">Modelos</Link>
+          <Link href="/sobre">Sobre nós</Link>
+          <a href={storeMapUrl} target="_blank" rel="noopener noreferrer">
+            Como chegar
+          </a>
+        </nav>
+        <span className="copyright">© 2026 Center Bikes Elétricas</span>
+      </footer>
+    </main>
+  );
+}
