@@ -7,6 +7,22 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
       "sourceType": "download",
       "sourceUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
+    },
+    "vercel-react-best-practices": {
+      "computedHash": "b1743ada786ec7d4e37841858a1d8ff61915ca3afa920bbb042efa26b7fcd977",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices.zip",
+      "sourceType": "download",
+      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices.zip"
+    },
+    "web-design-guidelines": {
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines.zip",
+      "sourceType": "download",
+      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines.zip"
     }
   },
   "version": 2

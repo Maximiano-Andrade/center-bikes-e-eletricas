@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import ProductGallery from "../../components/product-gallery";
 import ScooterArt from "../../components/scooter-art";
 import { products } from "../../products";
 
@@ -52,7 +54,73 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+export default function ProductPage({ params }: ProductPageProps) {
+  return (
+    <main className="product-page">
+      <ProductPageHeader />
+      <Suspense fallback={<ProductPageFallback />}>
+        <ProductContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+function ProductPageHeader() {
+  return (
+    <header className="site-header">
+      <Link
+        className="brand"
+        href="/"
+        aria-label="Center Bikes Elétricas - página inicial"
+      >
+        <Image
+          className="brand-logo"
+          src="/logo.jpg"
+          alt=""
+          width={96}
+          height={96}
+        />
+        <span className="brand-name">
+          CENTER BIKES
+          <small>ELÉTRICAS</small>
+        </span>
+      </Link>
+      <nav className="main-nav" aria-label="Navegação principal">
+        <Link href="/#modelos">Modelos</Link>
+        <Link href="/sobre">Sobre a loja</Link>
+      </nav>
+      <div className="header-actions">
+        <Link className="header-contact" href="/#contato">
+          Fale com a gente <ArrowIcon diagonal />
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function ProductPageFallback() {
+  return (
+    <section
+      className="product-detail-shell product-detail-loading"
+      aria-busy="true"
+      aria-label="Carregando produto"
+    >
+      <div className="product-breadcrumbs">
+        <Link href="/#modelos">Scooters</Link>
+        <span aria-hidden="true">/</span>
+        <span>Carregando produto</span>
+      </div>
+      <div className="product-detail-layout">
+        <div className="product-detail-loading-visual" aria-hidden="true" />
+        <p className="product-detail-loading-message" role="status">
+          Carregando os detalhes do modelo…
+        </p>
+      </div>
+    </section>
+  );
+}
+
+async function ProductContent({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
 
@@ -60,37 +128,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  return (
-    <main className="product-page">
-      <header className="site-header">
-        <Link
-          className="brand"
-          href="/"
-          aria-label="Center Bikes Elétricas - página inicial"
-        >
-          <Image
-            className="brand-logo"
-            src="/logo.jpg"
-            alt=""
-            width={96}
-            height={96}
-          />
-          <span className="brand-name">
-            CENTER BIKES
-            <small>ELÉTRICAS</small>
-          </span>
-        </Link>
-        <nav className="main-nav" aria-label="Navegação principal">
-          <Link href="/#modelos">Modelos</Link>
-          <Link href="/sobre">Sobre a loja</Link>
-        </nav>
-        <div className="header-actions">
-          <Link className="header-contact" href="/#contato">
-            Fale com a gente <ArrowIcon diagonal />
-          </Link>
-        </div>
-      </header>
+  const specifications = product.specifications ?? [
+    { label: "Potência", value: product.power },
+    { label: "Autonomia", value: product.range },
+    { label: "Velocidade", value: product.speed },
+  ];
 
+  return (
+    <>
       <section className="product-detail-shell">
         <nav className="product-breadcrumbs" aria-label="Você está em">
           <Link href="/#modelos">Scooters</Link>
@@ -99,17 +144,36 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </nav>
 
         <div className="product-detail-layout">
-          <div
-            className="product-detail-visual"
-            style={{ backgroundColor: product.surface }}
-          >
-            {product.badge && (
-              <span className="product-badge">{product.badge}</span>
-            )}
-            <div className="product-detail-art">
-              <ScooterArt color={product.color} />
+          {product.colorVariants ? (
+            <ProductGallery
+              badge={product.badge}
+              productName={product.name}
+              surface={product.surface}
+              variants={product.colorVariants}
+            />
+          ) : (
+            <div
+              className="product-detail-visual"
+              style={{ backgroundColor: product.surface }}
+            >
+              {product.badge && (
+                <span className="product-badge">{product.badge}</span>
+              )}
+              {product.image ? (
+                <Image
+                  className="product-detail-photo"
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 760px) 100vw, 50vw"
+                />
+              ) : (
+                <div className="product-detail-art">
+                  <ScooterArt color={product.color} />
+                </div>
+              )}
             </div>
-          </div>
+          )}
 
           <div className="product-detail-copy">
             <p className="eyebrow">
@@ -119,11 +183,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p className="product-detail-description">{product.description}</p>
 
             <div className="product-detail-price">
-              <div>
-                <span>Preço</span>
+              <span>Preço</span>
+              <div className="product-detail-price-values">
                 {product.oldPrice && <del>{product.oldPrice}</del>}
+                <strong>{product.price}</strong>
               </div>
-              <strong>{product.price}</strong>
             </div>
 
             <Link className="button button-dark" href="/#contato">
@@ -132,6 +196,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p className="product-detail-note">
               Consulte condições e disponibilidade diretamente com a loja.
             </p>
+            {product.additionalInfo && (
+              <p className="product-additional-info">{product.additionalInfo}</p>
+            )}
           </div>
         </div>
       </section>
@@ -146,18 +213,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p>Compare os principais dados deste modelo.</p>
           </div>
           <dl className="product-specifications-list">
-            <div>
-              <dt>Potência</dt>
-              <dd>{product.power}</dd>
-            </div>
-            <div>
-              <dt>Autonomia</dt>
-              <dd>{product.range}</dd>
-            </div>
-            <div>
-              <dt>Velocidade</dt>
-              <dd>{product.speed}</dd>
-            </div>
+            {specifications.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>
@@ -197,6 +258,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </nav>
         <span className="copyright">© 2026 Center Bikes Elétricas</span>
       </footer>
-    </main>
+    </>
   );
 }

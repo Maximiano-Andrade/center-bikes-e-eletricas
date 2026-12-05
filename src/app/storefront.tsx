@@ -3,8 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import ScooterArt from "./components/scooter-art";
-import { useEffect, useRef, useState } from "react";
-import { categories, products } from "./products";
+import { useState } from "react";
+import { products } from "./products";
+import type { Product, ProductColorVariant } from "./products";
+
+const catalogProducts = products.filter(
+  (product) => product.showInCatalog,
+);
+const catalogCategories = [
+  "Todas",
+  ...new Set(catalogProducts.map((product) => product.category)),
+];
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -27,37 +36,106 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
+function ProductCard({ product }: { product: Product }) {
+  const [selectedVariant, setSelectedVariant] = useState<ProductColorVariant | undefined>(
+    product.colorVariants?.[0],
+  );
+  const image = selectedVariant?.image ?? product.image;
+  const href = `/produtos/${product.slug}`;
+
+  return (
+    <article className="store-product-card">
+      <div className="store-product-media">
+        {product.badge && <span className="product-badge">{product.badge}</span>}
+        <Link
+          className="store-product-image-link"
+          href={href}
+          aria-label={`Ver ${product.name}`}
+        >
+          {image ? (
+            <Image
+              className="store-product-photo"
+              src={image}
+              alt={`${product.name}${selectedVariant ? `, cor ${selectedVariant.name}` : ""}`}
+              fill
+              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            />
+          ) : (
+            <div className="store-product-illustration">
+              <ScooterArt color={product.color} />
+            </div>
+          )}
+        </Link>
+      </div>
+
+      <div className="store-product-content">
+        <p className="store-product-category">{product.category}</p>
+        <h3 className="store-product-title">
+          <Link href={href}>{product.name}</Link>
+        </h3>
+        <p className="store-product-description">{product.description}</p>
+
+        {product.colorVariants && product.colorVariants.length > 1 && (
+          <div className="store-product-color-control">
+            <p>
+              Cor: <strong>{selectedVariant?.name}</strong>
+            </p>
+            <div
+              className="store-product-swatches"
+              role="group"
+              aria-label={`Cores disponíveis para ${product.name}`}
+            >
+              {product.colorVariants.map((variant) => (
+                <button
+                  className="store-product-swatch"
+                  type="button"
+                  key={variant.image}
+                  aria-label={`Selecionar cor ${variant.name} de ${product.name}`}
+                  aria-pressed={selectedVariant?.image === variant.image}
+                  onClick={() => setSelectedVariant(variant)}
+                  style={{ background: variant.swatch }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <dl className="store-product-specs">
+          <div>
+            <dt>Potência</dt>
+            <dd>{product.power}</dd>
+          </div>
+          <div>
+            <dt>Autonomia</dt>
+            <dd>{product.range}</dd>
+          </div>
+          <div>
+            <dt>Velocidade</dt>
+            <dd>{product.speed}</dd>
+          </div>
+        </dl>
+
+        <div className="store-product-footer">
+          <div className="store-product-price">
+            {product.oldPrice && <del>{product.oldPrice}</del>}
+            <span>Preço</span>
+            <strong>{product.price}</strong>
+          </div>
+          <Link className="store-product-cta" href={href}>
+            Ver produto <ArrowIcon diagonal />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
-  const [activeCategory, setActiveCategory] =
-    useState<(typeof categories)[number]>("Todas");
-  const [cartCount, setCartCount] = useState(0);
-  const [addedProduct, setAddedProduct] = useState<number | null>(null);
-  const feedbackTimer = useRef<number | null>(null);
-
+  const [selectedCategory, setSelectedCategory] = useState("Todas");
   const visibleProducts =
-    activeCategory === "Todas"
-      ? products
-      : products.filter((product) => product.category === activeCategory);
-
-  useEffect(() => {
-    return () => {
-      if (feedbackTimer.current !== null) {
-        window.clearTimeout(feedbackTimer.current);
-      }
-    };
-  }, []);
-
-  function addToCart(productId: number) {
-    setCartCount((count) => count + 1);
-    setAddedProduct(productId);
-    if (feedbackTimer.current !== null) {
-      window.clearTimeout(feedbackTimer.current);
-    }
-    feedbackTimer.current = window.setTimeout(() => {
-      setAddedProduct(null);
-      feedbackTimer.current = null;
-    }, 1400);
-  }
+    selectedCategory === "Todas"
+      ? catalogProducts
+      : catalogProducts.filter((product) => product.category === selectedCategory);
 
   return (
     <main>
@@ -84,14 +162,6 @@ export default function Home() {
         <div className="header-actions">
           <a className="header-contact" href="#contato">
             Fale com a gente <ArrowIcon diagonal />
-          </a>
-          <a className="cart-button" href="#modelos" aria-label={`Carrinho, ${cartCount} itens`}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="10" cy="20" r="1.3" fill="currentColor" />
-              <circle cx="18" cy="20" r="1.3" fill="currentColor" />
-            </svg>
-            <span aria-live="polite">{cartCount}</span>
           </a>
         </div>
       </header>
@@ -147,77 +217,42 @@ export default function Home() {
       <section className="catalog section-shell" id="modelos">
         <div className="section-heading">
           <div>
-            <p className="eyebrow"><span /> SUA PRÓXIMA COMPANHEIRA</p>
-            <h2>Escolha seu <em>ritmo.</em></h2>
+            <p className="eyebrow"><span /> Catálogo</p>
+            <h2>Scooters elétricas</h2>
           </div>
           <p className="section-intro">
-            Da primeira volta ao caminho mais longo, tem uma Center Bikes
-            esperando por você.
+            Compare modelos, cores e autonomia para encontrar a scooter certa
+            para o seu dia a dia.
           </p>
         </div>
 
         <div className="catalog-toolbar">
-          <div className="category-tabs" role="group" aria-label="Filtrar scooters por categoria">
-            {categories.map((category) => (
+          <div className="category-tabs" role="group" aria-label="Filtrar por categoria">
+            {catalogCategories.map((category) => (
               <button
+                className={
+                  selectedCategory === category
+                    ? "category-tab active"
+                    : "category-tab"
+                }
                 type="button"
                 key={category}
-                className={activeCategory === category ? "category-tab active" : "category-tab"}
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
+                aria-pressed={selectedCategory === category}
+                onClick={() => setSelectedCategory(category)}
               >
                 {category}
               </button>
             ))}
           </div>
-          <span className="product-count">0{visibleProducts.length} MODELOS</span>
+          <span className="product-count">
+            {visibleProducts.length}{" "}
+            {visibleProducts.length === 1 ? "modelo" : "modelos"}
+          </span>
         </div>
 
         <div className="product-grid">
           {visibleProducts.map((product) => (
-            <article className="product-card" key={product.id}>
-              <div className="product-visual" style={{ backgroundColor: product.surface }}>
-                {product.badge && <span className="product-badge">{product.badge}</span>}
-                <span className="product-index">0{product.id}</span>
-                <ScooterArt color={product.color} />
-                <button
-                  type="button"
-                  className="quick-add"
-                  aria-label={`Adicionar ${product.name} ao carrinho`}
-                  onClick={() => addToCart(product.id)}
-                >
-                  {addedProduct === product.id ? "✓" : "+"}
-                </button>
-              </div>
-              <div className="product-details">
-                <div className="product-title-row">
-                  <div>
-                    <p className="product-category">{product.category}</p>
-                    <h3>{product.name}</h3>
-                  </div>
-                  <span className="product-swatch" style={{ backgroundColor: product.color }} />
-                </div>
-                <p className="product-description">{product.description}</p>
-                <div className="product-specs">
-                  <span>{product.power}</span>
-                  <span>{product.range}</span>
-                  <span>{product.speed}</span>
-                </div>
-                <div className="product-buy-row">
-                  <div className="product-price">
-                    {product.oldPrice && <del>{product.oldPrice}</del>}
-                    <strong>{product.price}</strong>
-                  </div>
-                  <Link
-                    className="buy-link"
-                    href={`/produtos/${product.slug}`}
-                    aria-label={`Ver detalhes de ${product.name}`}
-                  >
-                    Ver detalhes <ArrowIcon diagonal />
-                  </Link>
-                </div>
-              </div>
-            </article>
+            <ProductCard product={product} key={product.id} />
           ))}
         </div>
         <div className="catalog-foot">
