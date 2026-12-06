@@ -151,38 +151,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto" id="por-que">
-        <div className="manifesto-art">
-          <Image
-            className="manifesto-photo"
-            src="/image_loja.jpg"
-            alt="Fachada da loja Center Bikes Elétricas."
-            fill
-            sizes="(max-width: 760px) 100vw, 50vw"
-          />
-          <span className="manifesto-caption">O futuro não espera.<br />Ele já está na rua.</span>
-        </div>
-        <div className="manifesto-copy">
-          <p className="eyebrow eyebrow-light"><span /> MAIS QUE UM CAMINHO</p>
-          <h2>
-            Mova-se diferente.
-            <br />
-            <em>Sinta a diferença.</em>
-          </h2>
-          <p>
-            Escolher uma scooter elétrica é abrir espaço para uma rotina mais
-            simples. Sem complicação, sem barulho — só você e o próximo destino.
-          </p>
-          <Link href="/sobre" className="button button-light">
-            Conheça a Center Bikes <ArrowIcon />
-          </Link>
-          <div className="manifesto-stat">
-            <span className="stat-mark">✳</span>
-            <span>Um pequeno passo para você.<br /><strong>Um novo ritmo para a cidade.</strong></span>
-          </div>
-        </div>
-      </section>
-
       <section className="service-section section-shell" id="sobre">
         <div className="service-heading">
           <p className="eyebrow"><span /> DO PRIMEIRO OI À PRIMEIRA VOLTA</p>
