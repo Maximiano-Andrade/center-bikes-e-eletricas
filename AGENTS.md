@@ -1,3 +1,24 @@
+# Center Bikes e Elétricas
+
+Site vitrine de scooters e bicicletas elétricas da loja Center Bikes e Elétricas. Sem backend nem banco de dados: o catálogo é estático, definido no código.
+
+## Stack
+
+- Next.js (App Router, em `src/app`), React, TypeScript e ESLint
+- Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`
+- A versão do Next.js usada aqui tem mudanças em relação às anteriores. Consulte `node_modules/next/dist/docs/` antes de escrever código.
+
+## Produtos
+
+- O catálogo fica em `src/app/products.ts`, junto com os tipos dos produtos. É a única fonte de dados do site.
+- As fotos dos produtos ficam em `public/imagens-produtos/`.
+- Só aparecem na vitrine os produtos com `showInCatalog: true`.
+- Para adicionar um produto: inclua uma entrada em `products.ts`, coloque as fotos em `public/imagens-produtos/` e defina `showInCatalog: true`.
+
+## Convenções
+
+- O conteúdo do site e os textos ficam em português do Brasil.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -3,6 +3,8 @@ export type ProductColorVariant = {
   swatch: string;
   image: string;
   galleryImages?: string[];
+  /** Vídeo curto (sem som, em loop) mostrado como primeira mídia da galeria. */
+  video?: { src: string; poster: string };
 };
 
 export type Product = {
@@ -27,60 +29,6 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  {
-    id: 1,
-    slug: "cb-city-350",
-    name: "CB City 350",
-    category: "Urbanas",
-    description: "Leve, prática e pronta para a rotina.",
-    power: "350 W",
-    range: "Até 35 km",
-    speed: "25 km/h",
-    price: "R$ 3.490",
-    oldPrice: "R$ 3.990",
-    badge: "Mais vendido",
-    color: "#b8d85c",
-    surface: "#edf0e3",
-  },
-  {
-    id: 2,
-    slug: "cb-urban-pro",
-    name: "CB Urban Pro",
-    category: "Premium",
-    description: "Mais potência para ir além todos os dias.",
-    power: "500 W",
-    range: "Até 50 km",
-    speed: "32 km/h",
-    price: "R$ 5.890",
-    color: "#252d26",
-    surface: "#e9e9e5",
-  },
-  {
-    id: 3,
-    slug: "cb-mini-go",
-    name: "CB Mini Go",
-    category: "Compactas",
-    description: "Seu espaço na cidade, sem ocupar espaço.",
-    power: "250 W",
-    range: "Até 25 km",
-    speed: "20 km/h",
-    price: "R$ 2.790",
-    color: "#d88958",
-    surface: "#f1e9e0",
-  },
-  {
-    id: 4,
-    slug: "cb-tour-600",
-    name: "CB Tour 600",
-    category: "Premium",
-    description: "Conforto e autonomia para trajetos maiores.",
-    power: "600 W",
-    range: "Até 60 km",
-    speed: "32 km/h",
-    price: "R$ 7.290",
-    color: "#6d8476",
-    surface: "#e6ebe7",
-  },
   {
     id: 5,
     slug: "scooter-eletrica-x12-1000w",
@@ -395,6 +343,69 @@ export const products: Product[] = [
       { label: "Painel", value: "LED" },
       { label: "Cesta dianteira", value: "Sim" },
     ],
+  },
+  {
+    id: 11,
+    slug: "scooter-eletrica-smart-joy-600w",
+    name: "Smart Joy 600W",
+    category: "Urbanas",
+    description:
+      "Smart elétrica de 600 W com bateria de lítio removível e autonomia de 45 a 60 km por carga.",
+    power: "600 W",
+    range: "45 a 60 km",
+    speed: "32 km/h",
+    // TODO: substituir pelo preço quando for definido.
+    price: "A consultar",
+    color: "#242629",
+    surface: "#ffffff",
+    image: "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-preta.jpg",
+    showInCatalog: true,
+    colorVariants: [
+      {
+        name: "Preta com banco marrom",
+        swatch: "linear-gradient(135deg, #242629 55%, #98664f 56%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-preta.jpg",
+      },
+      {
+        name: "Azul com banco marrom",
+        swatch: "linear-gradient(135deg, #1446b8 55%, #98664f 56%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-azul.jpg",
+      },
+      {
+        name: "Branca e marrom",
+        swatch: "linear-gradient(135deg, #f3f2ef 55%, #5a3626 56%)",
+        image:
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-branca-marrom.jpg",
+      },
+      {
+        name: "Cinza",
+        swatch: "#5f6068",
+        image:
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-cinza.jpg",
+        galleryImages: [
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-cinza.jpg",
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-cinza-bateria.jpg",
+          "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-cinza-amortecedor-traseiro.jpg",
+        ],
+      },
+    ],
+    specifications: [
+      { label: "Potência", value: "600 W" },
+      { label: "Bateria", value: "Lítio (removível)" },
+      { label: "Suporte de peso", value: "150 kg" },
+      { label: "Velocidade máxima", value: "32 km/h" },
+      { label: "Autonomia por carga", value: "45 a 60 km" },
+      { label: "Painel", value: "Digital" },
+      { label: "Alarme de fábrica", value: "Sim, com 2 controles" },
+      { label: "Chaves", value: "2" },
+      { label: "Amortecedor dianteiro", value: "Sim" },
+      { label: "Amortecedor traseiro", value: "Sim" },
+      { label: "Freios", value: "A tambor" },
+      { label: "Descanso", value: "Traseiro e lateral" },
+    ],
+    additionalInfo: "Modelo de smart elétrica que não precisa de habilitação.",
   },
 ];
 

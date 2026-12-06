@@ -67,11 +67,6 @@ export default function AboutPage() {
             Sobre a loja
           </Link>
         </nav>
-        <div className="header-actions">
-          <Link className="header-contact" href="/#contato">
-            Fale com a gente <ArrowIcon diagonal />
-          </Link>
-        </div>
       </header>
 
       <section className="about-hero">
@@ -150,7 +145,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-visit">
+      <section className="about-visit" id="visite">
         <div className="about-visit-copy">
           <p className="eyebrow">
             <span /> PASSE NA LOJA

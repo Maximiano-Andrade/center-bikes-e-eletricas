@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import ScooterArt from "./components/scooter-art";
+import PaymentOptions from "./components/payment-options";
+import HomeBanner from "./components/home-banner";
+import ProductCard from "./components/product-card";
 import { useState } from "react";
 import { products } from "./products";
-import type { Product, ProductColorVariant } from "./products";
 
 const catalogProducts = products.filter(
   (product) => product.showInCatalog,
@@ -36,99 +37,6 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
-  const [selectedVariant, setSelectedVariant] = useState<ProductColorVariant | undefined>(
-    product.colorVariants?.[0],
-  );
-  const image = selectedVariant?.image ?? product.image;
-  const href = `/produtos/${product.slug}`;
-
-  return (
-    <article className="store-product-card">
-      <div className="store-product-media">
-        {product.badge && <span className="product-badge">{product.badge}</span>}
-        <Link
-          className="store-product-image-link"
-          href={href}
-          aria-label={`Ver ${product.name}`}
-        >
-          {image ? (
-            <Image
-              className="store-product-photo"
-              src={image}
-              alt={`${product.name}${selectedVariant ? `, cor ${selectedVariant.name}` : ""}`}
-              fill
-              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
-            />
-          ) : (
-            <div className="store-product-illustration">
-              <ScooterArt color={product.color} />
-            </div>
-          )}
-        </Link>
-      </div>
-
-      <div className="store-product-content">
-        <h3 className="store-product-title">
-          <Link href={href}>{product.name}</Link>
-        </h3>
-        <p className="store-product-description">{product.description}</p>
-
-        {product.colorVariants && product.colorVariants.length > 1 && (
-          <div className="store-product-color-control">
-            <p>
-              Cor: <strong>{selectedVariant?.name}</strong>
-            </p>
-            <div
-              className="store-product-swatches"
-              role="group"
-              aria-label={`Cores disponíveis para ${product.name}`}
-            >
-              {product.colorVariants.map((variant) => (
-                <button
-                  className="store-product-swatch"
-                  type="button"
-                  key={variant.image}
-                  aria-label={`Selecionar cor ${variant.name} de ${product.name}`}
-                  aria-pressed={selectedVariant?.image === variant.image}
-                  onClick={() => setSelectedVariant(variant)}
-                  style={{ background: variant.swatch }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        <dl className="store-product-specs">
-          <div>
-            <dt>Potência</dt>
-            <dd>{product.power}</dd>
-          </div>
-          <div>
-            <dt>Autonomia</dt>
-            <dd>{product.range}</dd>
-          </div>
-          <div>
-            <dt>Velocidade</dt>
-            <dd>{product.speed}</dd>
-          </div>
-        </dl>
-
-        <div className="store-product-footer">
-          <div className="store-product-price">
-            {product.oldPrice && <del>{product.oldPrice}</del>}
-            <span>Preço</span>
-            <strong>{product.price}</strong>
-          </div>
-          <Link className="store-product-cta product-action-button" href={href}>
-            Ver produto <ArrowIcon diagonal />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
   const visibleProducts =
@@ -155,56 +63,17 @@ export default function Home() {
         </a>
         <nav className="main-nav" aria-label="Navegação principal">
           <a href="#modelos">Scooters</a>
-          <a href="#por-que">Por que elétrica?</a>
           <Link href="/sobre">A Center Bikes</Link>
         </nav>
-        <div className="header-actions">
-          <a className="header-contact" href="#contato">
-            Fale com a gente <ArrowIcon diagonal />
-          </a>
-        </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow"><span /> UM NOVO JEITO DE IR</p>
-          <h1>
-            A cidade é sua.
-            <br />
-            <em>Vá mais longe.</em>
-          </h1>
-          <p className="hero-description">
-            Scooters elétricas para transformar cada caminho em uma escolha mais
-            leve, prática e cheia de liberdade.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#modelos">
-              Encontre a sua <ArrowIcon />
-            </a>
-            <a className="text-link" href="#por-que">
-              Por que elétrica? <ArrowIcon diagonal />
-            </a>
-          </div>
-          <div className="hero-note">
-            <span className="note-icon">✳</span>
-            <span>Menos trânsito. Mais vida no caminho.</span>
-          </div>
-        </div>
-        <div className="hero-art-wrap">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <span className="hero-sticker">LIBERDADE<br />EM MOVIMENTO</span>
-          <div className="hero-art">
-            <ScooterArt color="#5cf02f" />
-          </div>
-          <div className="hero-spec">
-            <span>01 / 04</span>
-            <span className="spec-line" />
-            <span>CB CITY 350</span>
-          </div>
-          <span className="hero-scribble">100% elétrica</span>
-        </div>
-      </section>
+      <HomeBanner
+        image="/banner/x12-azul-tricolor.jpg"
+        imageAlt="Scooter elétrica X12 1000W na cor Azul tricolor"
+        productName="Scooter elétrica X12 1000W"
+        description="Potência, estabilidade e conforto para os trajetos do dia a dia."
+        productHref="/produtos/scooter-eletrica-x12-1000w"
+      />
 
       <section className="benefit-strip" aria-label="Vantagens Center Bikes">
         <div><span className="benefit-symbol">↗</span><span>Liberdade para ir mais longe</span></div>
@@ -257,9 +126,9 @@ export default function Home() {
           </div>
           <div className="catalog-foot">
             <span>Não sabe qual escolher? A gente te ajuda.</span>
-            <a href="#contato" className="underlined-link">
+            <Link href="/sobre#visite" className="underlined-link">
               Converse com um especialista <ArrowIcon diagonal />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -308,14 +177,14 @@ export default function Home() {
             <span className="service-icon">↗</span>
             <h3>Escolha com confiança</h3>
             <p>Orientação próxima para encontrar o modelo que combina com o seu dia a dia.</p>
-            <a href="#contato" aria-label="Saiba mais sobre orientação de compra"><ArrowIcon diagonal /></a>
+            <Link href="/sobre#visite" aria-label="Saiba mais sobre orientação de compra"><ArrowIcon diagonal /></Link>
           </article>
           <article className="service-card">
             <span className="service-number">02</span>
             <span className="service-icon">⌁</span>
             <h3>Cuidado de verdade</h3>
             <p>Conte com uma equipe que entende de mobilidade elétrica e está ao seu lado.</p>
-            <a href="#contato" aria-label="Saiba mais sobre atendimento"><ArrowIcon diagonal /></a>
+            <Link href="/sobre#visite" aria-label="Saiba mais sobre atendimento"><ArrowIcon diagonal /></Link>
           </article>
           <article className="service-card">
             <span className="service-number">03</span>
@@ -327,26 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact-banner" id="contato">
-        <div>
-          <p className="eyebrow eyebrow-light"><span /> PRONTO PARA MUDAR DE ROTA?</p>
-          <h2>O próximo caminho<br /><em>começa com você.</em></h2>
-        </div>
-        <div className="contact-actions">
-          <a className="button button-light" href="#modelos">
-            Encontre sua scooter <ArrowIcon />
-          </a>
-          <a
-            className="contact-map-link"
-            href="https://maps.app.goo.gl/dibtLbHpZtXDd39cA"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver a loja no Google Maps <ArrowIcon diagonal />
-          </a>
-        </div>
-        <span className="contact-spark">✳</span>
-      </section>
+      <PaymentOptions />
 
       <footer className="site-footer">
         <a className="brand footer-brand" href="#" aria-label="Center Bikes Elétricas - início">
@@ -360,7 +210,9 @@ export default function Home() {
         <div className="footer-links">
           <a href="#modelos">Scooters</a>
           <Link href="/sobre">Sobre nós</Link>
-          <a href="#contato">Contato</a>
+          <a href="https://maps.app.goo.gl/dibtLbHpZtXDd39cA" target="_blank" rel="noopener noreferrer">
+            Como chegar
+          </a>
         </div>
         <nav className="footer-socials" aria-label="Redes sociais de exemplo">
           <a

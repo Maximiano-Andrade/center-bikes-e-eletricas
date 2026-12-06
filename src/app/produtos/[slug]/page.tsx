@@ -4,6 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ProductGallery from "../../components/product-gallery";
+import ProductHighlights from "../../components/product-highlights";
+import ProductPayment from "../../components/product-payment";
+import ProductRecommendations from "../../components/product-recommendations";
 import ScooterArt from "../../components/scooter-art";
 import { products } from "../../products";
 
@@ -89,11 +92,6 @@ function ProductPageHeader() {
         <Link href="/#modelos">Modelos</Link>
         <Link href="/sobre">Sobre a loja</Link>
       </nav>
-      <div className="header-actions">
-        <Link className="header-contact" href="/#contato">
-          Fale com a gente <ArrowIcon diagonal />
-        </Link>
-      </div>
     </header>
   );
 }
@@ -192,11 +190,13 @@ async function ProductContent({ params }: ProductPageProps) {
               </div>
               <Link
                 className="button button-dark product-action-button"
-                href="/#contato"
+                href="/sobre#visite"
               >
                 Fale com a equipe <ArrowIcon />
               </Link>
             </div>
+
+            <ProductPayment price={product.price} />
 
             <p className="product-detail-note">
               Consulte condições e disponibilidade diretamente com a loja.
@@ -227,6 +227,10 @@ async function ProductContent({ params }: ProductPageProps) {
           </dl>
         </div>
       </section>
+
+      <ProductHighlights product={product} />
+
+      <ProductRecommendations product={product} />
 
       <section className="product-page-next">
         <p>Quer comparar com outros modelos?</p>

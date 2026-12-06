@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProductColorVariant } from "../products";
 
 type ProductGalleryProps = {
@@ -11,6 +11,12 @@ type ProductGalleryProps = {
   variants: ProductColorVariant[];
 };
 
+/** Mídias de uma cor: o vídeo (se houver) vem primeiro, depois as fotos. */
+function getVariantMedia(variant: ProductColorVariant) {
+  const images = variant.galleryImages ?? [variant.image];
+  return variant.video ? [variant.video.src, ...images] : images;
+}
+
 export default function ProductGallery({
   badge,
   productName,
@@ -18,21 +24,35 @@ export default function ProductGallery({
   variants,
 }: ProductGalleryProps) {
   const [selectedVariant, setSelectedVariant] = useState(variants[0]);
-  const [selectedImage, setSelectedImage] = useState(
-    variants[0]?.galleryImages?.[0] ?? variants[0]?.image ?? "",
+  const [selectedMedia, setSelectedMedia] = useState(
+    variants[0] ? getVariantMedia(variants[0])[0] : "",
   );
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const isVideoSelected =
+    !!selectedVariant?.video && selectedMedia === selectedVariant.video.src;
+
+  // Com "reduzir movimento" ativado, o vídeo não começa sozinho.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }, [isVideoSelected, selectedMedia]);
 
   if (!selectedVariant) {
     return null;
   }
 
-  const galleryImages = selectedVariant.galleryImages ?? [selectedVariant.image];
-  const selectedImageIndex = galleryImages.indexOf(selectedImage);
-  const navigateImage = (direction: -1 | 1) => {
-    const currentIndex = selectedImageIndex < 0 ? 0 : selectedImageIndex;
-    const nextIndex =
-      (currentIndex + direction + galleryImages.length) % galleryImages.length;
-    setSelectedImage(galleryImages[nextIndex]);
+  const media = getVariantMedia(selectedVariant);
+  const selectedIndex = media.indexOf(selectedMedia);
+  const navigateMedia = (direction: -1 | 1) => {
+    const currentIndex = selectedIndex < 0 ? 0 : selectedIndex;
+    const nextIndex = (currentIndex + direction + media.length) % media.length;
+    setSelectedMedia(media[nextIndex]);
   };
 
   return (
@@ -42,21 +62,37 @@ export default function ProductGallery({
         style={{ backgroundColor: surface, position: "relative" }}
       >
         {badge && <span className="product-badge">{badge}</span>}
-        <Image
-          className="product-detail-photo active"
-          src={selectedImage}
-          alt={`${productName} na cor ${selectedVariant.name}`}
-          fill
-          sizes="(max-width: 760px) 100vw, 50vw"
-          priority
-        />
-        {galleryImages.length > 1 && (
+        {isVideoSelected && selectedVariant.video ? (
+          <video
+            ref={videoRef}
+            key={selectedVariant.video.src}
+            className="product-detail-video"
+            src={selectedVariant.video.src}
+            poster={selectedVariant.video.poster}
+            aria-label={`Vídeo 360° da ${productName} na cor ${selectedVariant.name}`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <Image
+            className="product-detail-photo active"
+            src={selectedMedia}
+            alt={`${productName} na cor ${selectedVariant.name}`}
+            fill
+            sizes="(max-width: 760px) 100vw, 50vw"
+            priority
+          />
+        )}
+        {media.length > 1 && (
           <>
             <button
               className="product-gallery-arrow product-gallery-arrow-previous"
               type="button"
-              aria-label="Imagem anterior"
-              onClick={() => navigateImage(-1)}
+              aria-label="Mídia anterior"
+              onClick={() => navigateMedia(-1)}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m15 18-6-6 6-6" />
@@ -65,8 +101,8 @@ export default function ProductGallery({
             <button
               className="product-gallery-arrow product-gallery-arrow-next"
               type="button"
-              aria-label="Próxima imagem"
-              onClick={() => navigateImage(1)}
+              aria-label="Próxima mídia"
+              onClick={() => navigateMedia(1)}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m9 18 6-6-6-6" />
@@ -76,26 +112,39 @@ export default function ProductGallery({
         )}
       </div>
 
-      {galleryImages.length > 1 && (
+      {media.length > 1 && (
         <div
           className="product-gallery-thumbnails"
           role="group"
-          aria-label={`Outras imagens da scooter ${selectedVariant.name}`}
+          aria-label={`Fotos e vídeo da scooter ${selectedVariant.name}`}
         >
-          {galleryImages.map((image, index) => (
-            <button
-              className="product-gallery-thumbnail"
-              type="button"
-              key={image}
-              aria-label={`Ver imagem ${index + 1} da scooter ${selectedVariant.name}`}
-              aria-pressed={selectedImage === image}
-              onClick={() => setSelectedImage(image)}
-            >
-              <span>
-                <Image src={image} alt="" fill sizes="72px" />
-              </span>
-            </button>
-          ))}
+          {media.map((item, index) => {
+            const isVideo = item === selectedVariant.video?.src;
+            return (
+              <button
+                className="product-gallery-thumbnail"
+                type="button"
+                key={item}
+                aria-label={
+                  isVideo
+                    ? `Ver vídeo 360° da scooter ${selectedVariant.name}`
+                    : `Ver imagem ${index + 1} da scooter ${selectedVariant.name}`
+                }
+                aria-pressed={selectedMedia === item}
+                onClick={() => setSelectedMedia(item)}
+              >
+                <span>
+                  <Image
+                    src={isVideo && selectedVariant.video ? selectedVariant.video.poster : item}
+                    alt=""
+                    fill
+                    sizes="72px"
+                  />
+                  {isVideo && <span className="product-gallery-video-badge">360°</span>}
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -118,7 +167,7 @@ export default function ProductGallery({
               aria-pressed={selectedVariant.image === variant.image}
               onClick={() => {
                 setSelectedVariant(variant);
-                setSelectedImage(variant.galleryImages?.[0] ?? variant.image);
+                setSelectedMedia(getVariantMedia(variant)[0]);
               }}
             >
               <span
