@@ -11,6 +11,13 @@ import { products } from "./products";
 const catalogProducts = products.filter(
   (product) => product.showInCatalog,
 );
+const benefits = [
+  { symbol: "↗", text: "Liberdade para ir mais longe" },
+  { symbol: "◌", text: "Escolha que faz sentido" },
+  { symbol: "⌁", text: "Atendimento de quem entende" },
+  { symbol: "✳", text: "Seu ritmo, suas regras" },
+];
+
 const catalogCategories = [
   "Todas",
   ...new Set(catalogProducts.map((product) => product.category)),
@@ -76,10 +83,21 @@ export default function Home() {
       />
 
       <section className="benefit-strip" aria-label="Vantagens Center Bikes">
-        <div><span className="benefit-symbol">↗</span><span>Liberdade para ir mais longe</span></div>
-        <div><span className="benefit-symbol">◌</span><span>Escolha que faz sentido</span></div>
-        <div><span className="benefit-symbol">⌁</span><span>Atendimento de quem entende</span></div>
-        <div><span className="benefit-symbol">✳</span><span>Seu ritmo, suas regras</span></div>
+        {/* No celular a faixa desliza em loop; a cópia (aria-hidden) fecha o ciclo. */}
+        <div className="benefit-track">
+          {[false, true].map((isClone) =>
+            benefits.map(({ symbol, text }) => (
+              <div
+                className={isClone ? "benefit-item benefit-clone" : "benefit-item"}
+                key={`${isClone ? "copia-" : ""}${text}`}
+                aria-hidden={isClone || undefined}
+              >
+                <span className="benefit-symbol">{symbol}</span>
+                <span>{text}</span>
+              </div>
+            )),
+          )}
+        </div>
       </section>
 
       <section className="catalog" id="modelos">

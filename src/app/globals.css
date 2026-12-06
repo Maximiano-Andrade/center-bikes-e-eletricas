@@ -258,7 +258,7 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-.benefit-strip > div {
+.benefit-item {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -266,6 +266,14 @@ button {
   min-height: 73px;
   color: #62695f;
   font-size: 10px;
+}
+
+.benefit-track {
+  display: contents;
+}
+
+.benefit-clone {
+  display: none !important;
 }
 
 .benefit-symbol {
@@ -1875,13 +1883,13 @@ button {
     width: calc(100% - 40px);
   }
 
-  .benefit-strip > div {
+  .benefit-item {
     justify-content: flex-start;
     min-height: 55px;
     padding-left: 11px;
   }
 
-  .benefit-strip > div:nth-child(odd) {
+  .benefit-item:nth-child(odd) {
     border-right: 1px solid var(--line);
   }
 
@@ -2494,7 +2502,7 @@ button {
     font-size: 13px;
   }
 
-  .benefit-strip > div,
+  .benefit-item,
   .catalog-foot {
     font-size: 12px;
   }
@@ -2634,7 +2642,7 @@ button {
     font-size: 14px;
   }
 
-  .benefit-strip > div {
+  .benefit-item {
     font-size: 13px;
   }
 
@@ -2927,4 +2935,56 @@ button {
 .product-color-options::-webkit-scrollbar,
 .product-recommendations .product-grid::-webkit-scrollbar {
   display: none;
+}
+
+/* Faixa de vantagens no celular: uma linha só, deslizando em loop.
+   Continua em movimento mesmo com "reduzir movimento" (é lenta e contínua);
+   pausa enquanto o dedo ou o mouse estão sobre ela. */
+@keyframes benefit-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .benefit-strip {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .benefit-track {
+    display: flex;
+    width: max-content;
+    animation: benefit-marquee 24s linear infinite;
+  }
+
+  .benefit-strip:hover .benefit-track,
+  .benefit-strip:active .benefit-track {
+    animation-play-state: paused;
+  }
+
+  .benefit-clone {
+    display: flex !important;
+  }
+
+  .benefit-item,
+  .benefit-item:nth-child(odd) {
+    flex: none;
+    min-height: 56px;
+    padding: 0 22px;
+    border-right: 1px solid var(--line);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .benefit-track {
+    animation-duration: 24s !important;
+    animation-iteration-count: infinite !important;
+  }
 }

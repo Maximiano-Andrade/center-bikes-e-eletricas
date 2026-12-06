@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+function Arrow() {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
       <path
-        d={diagonal ? "M7 17 17 7M7 7h10v10" : "M4 12h15m-6-6 6 6-6 6"}
+        d="M4 12h15m-6-6 6 6-6 6"
         stroke="currentColor"
         strokeWidth="1.7"
         strokeLinecap="round"
@@ -50,9 +50,6 @@ export default function HomeBanner({
             <Link className="button button-dark" href={productHref}>
               Ver este modelo <Arrow />
             </Link>
-            <a className="text-link" href="#modelos">
-              Ver todos os modelos <Arrow diagonal />
-            </a>
           </div>
         </div>
         <div className="home-banner-media">
