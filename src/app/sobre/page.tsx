@@ -151,7 +151,9 @@ export default function AboutPage() {
             <span /> PASSE NA LOJA
           </p>
           <h2>Conheça de perto.</h2>
-          <p>Estamos prontos para ajudar você a encontrar seu próximo caminho.</p>
+          <p>
+            Estamos prontos para ajudar você a encontrar seu próximo caminho.
+          </p>
           <a
             className="button button-dark"
             href={storeMapUrl}

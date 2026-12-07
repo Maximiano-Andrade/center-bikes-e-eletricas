@@ -34,7 +34,8 @@ export const products: Product[] = [
     slug: "scooter-eletrica-x12-1000w",
     name: "Scooter elétrica X12 1000W",
     category: "Premium",
-    description: "Potência, estabilidade e conforto para os trajetos do dia a dia.",
+    description:
+      "Potência, estabilidade e conforto para os trajetos do dia a dia.",
     power: "1000 W",
     range: "Até 40 km",
     speed: "32 km/h",
@@ -57,7 +58,8 @@ export const products: Product[] = [
       },
       {
         name: "Azul tricolor",
-        swatch: "linear-gradient(135deg, #064bb0 0 52%, #fff 52% 72%, #d32037 72%)",
+        swatch:
+          "linear-gradient(135deg, #064bb0 0 52%, #fff 52% 72%, #d32037 72%)",
         image:
           "/imagens-produtos/scooter-eletrica-x12-1000w/x12-azul-tricolor.jpg",
       },
@@ -99,7 +101,8 @@ export const products: Product[] = [
     slug: "scooter-eletrica-giga-1000w",
     name: "Scooter elétrica GIGA 1000W",
     category: "Premium",
-    description: "Potência, recursos inteligentes e autonomia para seus trajetos.",
+    description:
+      "Potência, recursos inteligentes e autonomia para seus trajetos.",
     power: "1000 W",
     range: "40 a 60 km",
     speed: "32 km/h",
@@ -201,8 +204,7 @@ export const products: Product[] = [
     price: "R$ 2.000",
     color: "#555c55",
     surface: "#ffffff",
-    image:
-      "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-lateral.jpg",
+    image: "/imagens-produtos/scooter-eletrica-jet-1000w/jet-azul-lateral.jpg",
     showInCatalog: true,
     colorVariants: [
       {
@@ -358,7 +360,8 @@ export const products: Product[] = [
     price: "A consultar",
     color: "#242629",
     surface: "#ffffff",
-    image: "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-preta.jpg",
+    image:
+      "/imagens-produtos/scooter-eletrica-smart-joy-600w/smart-joy-preta.jpg",
     showInCatalog: true,
     colorVariants: [
       {

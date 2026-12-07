@@ -135,12 +135,18 @@ export default function ProductGallery({
               >
                 <span>
                   <Image
-                    src={isVideo && selectedVariant.video ? selectedVariant.video.poster : item}
+                    src={
+                      isVideo && selectedVariant.video
+                        ? selectedVariant.video.poster
+                        : item
+                    }
                     alt=""
                     fill
                     sizes="72px"
                   />
-                  {isVideo && <span className="product-gallery-video-badge">360°</span>}
+                  {isVideo && (
+                    <span className="product-gallery-video-badge">360°</span>
+                  )}
                 </span>
               </button>
             );
@@ -174,12 +180,7 @@ export default function ProductGallery({
                 className="product-color-option-image"
                 style={{ position: "relative" }}
               >
-                <Image
-                  src={variant.image}
-                  alt=""
-                  fill
-                  sizes="72px"
-                />
+                <Image src={variant.image} alt="" fill sizes="72px" />
               </span>
               <span className="product-color-option-label">{variant.name}</span>
             </button>

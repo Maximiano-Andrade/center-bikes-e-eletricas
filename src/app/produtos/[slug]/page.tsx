@@ -202,7 +202,9 @@ async function ProductContent({ params }: ProductPageProps) {
               Consulte condições e disponibilidade diretamente com a loja.
             </p>
             {product.additionalInfo && (
-              <p className="product-additional-info">{product.additionalInfo}</p>
+              <p className="product-additional-info">
+                {product.additionalInfo}
+              </p>
             )}
           </div>
         </div>

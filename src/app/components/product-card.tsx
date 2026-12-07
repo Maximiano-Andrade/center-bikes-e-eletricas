@@ -29,16 +29,18 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
 
 /** Card de produto do catálogo (página inicial e recomendações). */
 export default function ProductCard({ product }: { product: Product }) {
-  const [selectedVariant, setSelectedVariant] = useState<ProductColorVariant | undefined>(
-    product.colorVariants?.[0],
-  );
+  const [selectedVariant, setSelectedVariant] = useState<
+    ProductColorVariant | undefined
+  >(product.colorVariants?.[0]);
   const image = selectedVariant?.image ?? product.image;
   const href = `/produtos/${product.slug}`;
 
   return (
     <article className="store-product-card">
       <div className="store-product-media">
-        {product.badge && <span className="product-badge">{product.badge}</span>}
+        {product.badge && (
+          <span className="product-badge">{product.badge}</span>
+        )}
         <Link
           className="store-product-image-link"
           href={href}

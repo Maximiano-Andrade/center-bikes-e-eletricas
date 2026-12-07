@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -8,9 +8,7 @@ import ProductCard from "./components/product-card";
 import { useState } from "react";
 import { products } from "./products";
 
-const catalogProducts = products.filter(
-  (product) => product.showInCatalog,
-);
+const catalogProducts = products.filter((product) => product.showInCatalog);
 const benefits = [
   { symbol: "↗", text: "Liberdade para ir mais longe" },
   { symbol: "◌", text: "Escolha que faz sentido" },
@@ -49,7 +47,9 @@ export default function Home() {
   const visibleProducts =
     selectedCategory === "Todas"
       ? catalogProducts
-      : catalogProducts.filter((product) => product.category === selectedCategory);
+      : catalogProducts.filter(
+          (product) => product.category === selectedCategory,
+        );
 
   return (
     <main>
@@ -61,8 +61,18 @@ export default function Home() {
       </div>
 
       <header className="site-header">
-        <a className="brand" href="#" aria-label="Center Bikes Elétricas - início">
-          <Image className="brand-logo" src="/logo.jpg" alt="" width={96} height={96} />
+        <a
+          className="brand"
+          href="#"
+          aria-label="Center Bikes Elétricas - início"
+        >
+          <Image
+            className="brand-logo"
+            src="/logo.jpg"
+            alt=""
+            width={96}
+            height={96}
+          />
           <span className="brand-name">
             CENTER BIKES
             <small>ELÉTRICAS</small>
@@ -88,7 +98,9 @@ export default function Home() {
           {[false, true].map((isClone) =>
             benefits.map(({ symbol, text }) => (
               <div
-                className={isClone ? "benefit-item benefit-clone" : "benefit-item"}
+                className={
+                  isClone ? "benefit-item benefit-clone" : "benefit-item"
+                }
                 key={`${isClone ? "copia-" : ""}${text}`}
                 aria-hidden={isClone || undefined}
               >
@@ -104,7 +116,9 @@ export default function Home() {
         <div className="section-shell">
           <div className="section-heading">
             <div>
-              <p className="eyebrow"><span /> Catálogo</p>
+              <p className="eyebrow">
+                <span /> Catálogo
+              </p>
               <h2>Scooters elétricas</h2>
             </div>
             <p className="section-intro">
@@ -114,7 +128,11 @@ export default function Home() {
           </div>
 
           <div className="catalog-toolbar">
-            <div className="category-tabs" role="group" aria-label="Filtrar por categoria">
+            <div
+              className="category-tabs"
+              role="group"
+              aria-label="Filtrar por categoria"
+            >
               {catalogCategories.map((category) => (
                 <button
                   className={
@@ -153,31 +171,58 @@ export default function Home() {
 
       <section className="service-section section-shell" id="sobre">
         <div className="service-heading">
-          <p className="eyebrow"><span /> DO PRIMEIRO OI À PRIMEIRA VOLTA</p>
-          <h2>Boa escolha. <em>Melhor caminho.</em></h2>
-          <p>Uma experiência de compra que acompanha você muito além da loja.</p>
+          <p className="eyebrow">
+            <span /> DO PRIMEIRO OI À PRIMEIRA VOLTA
+          </p>
+          <h2>
+            Boa escolha. <em>Melhor caminho.</em>
+          </h2>
+          <p>
+            Uma experiência de compra que acompanha você muito além da loja.
+          </p>
         </div>
         <div className="service-grid">
           <article className="service-card">
             <span className="service-number">01</span>
             <span className="service-icon">↗</span>
             <h3>Escolha com confiança</h3>
-            <p>Orientação próxima para encontrar o modelo que combina com o seu dia a dia.</p>
-            <Link href="/sobre#visite" aria-label="Saiba mais sobre orientação de compra"><ArrowIcon diagonal /></Link>
+            <p>
+              Orientação próxima para encontrar o modelo que combina com o seu
+              dia a dia.
+            </p>
+            <Link
+              href="/sobre#visite"
+              aria-label="Saiba mais sobre orientação de compra"
+            >
+              <ArrowIcon diagonal />
+            </Link>
           </article>
           <article className="service-card">
             <span className="service-number">02</span>
             <span className="service-icon">⌁</span>
             <h3>Cuidado de verdade</h3>
-            <p>Conte com uma equipe que entende de mobilidade elétrica e está ao seu lado.</p>
-            <Link href="/sobre#visite" aria-label="Saiba mais sobre atendimento"><ArrowIcon diagonal /></Link>
+            <p>
+              Conte com uma equipe que entende de mobilidade elétrica e está ao
+              seu lado.
+            </p>
+            <Link
+              href="/sobre#visite"
+              aria-label="Saiba mais sobre atendimento"
+            >
+              <ArrowIcon diagonal />
+            </Link>
           </article>
           <article className="service-card">
             <span className="service-number">03</span>
             <span className="service-icon">✳</span>
             <h3>Seu próximo destino</h3>
-            <p>Descubra uma forma mais leve de se deslocar e aproveite mais a cidade.</p>
-            <a href="#modelos" aria-label="Conheça os modelos"><ArrowIcon diagonal /></a>
+            <p>
+              Descubra uma forma mais leve de se deslocar e aproveite mais a
+              cidade.
+            </p>
+            <a href="#modelos" aria-label="Conheça os modelos">
+              <ArrowIcon diagonal />
+            </a>
           </article>
         </div>
       </section>
@@ -185,8 +230,18 @@ export default function Home() {
       <PaymentOptions />
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#" aria-label="Center Bikes Elétricas - início">
-          <Image className="brand-logo" src="/logo.jpg" alt="" width={96} height={96} />
+        <a
+          className="brand footer-brand"
+          href="#"
+          aria-label="Center Bikes Elétricas - início"
+        >
+          <Image
+            className="brand-logo"
+            src="/logo.jpg"
+            alt=""
+            width={96}
+            height={96}
+          />
           <span className="brand-name">
             CENTER BIKES
             <small>ELÉTRICAS</small>
@@ -196,7 +251,11 @@ export default function Home() {
         <div className="footer-links">
           <a href="#modelos">Scooters</a>
           <Link href="/sobre">Sobre nós</Link>
-          <a href="https://maps.app.goo.gl/dibtLbHpZtXDd39cA" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://maps.app.goo.gl/dibtLbHpZtXDd39cA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Como chegar
           </a>
         </div>

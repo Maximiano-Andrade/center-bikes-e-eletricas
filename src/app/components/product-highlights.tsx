@@ -129,7 +129,9 @@ function HighlightIcon({ name }: { name: IconName }) {
 
 function isAvailable(value: string) {
   const normalized = value.trim().toLowerCase();
-  return normalized !== "" && normalized !== "não" && normalized !== "a consultar";
+  return (
+    normalized !== "" && normalized !== "não" && normalized !== "a consultar"
+  );
 }
 
 function lowerFirst(text: string) {
@@ -147,13 +149,17 @@ export function getProductHighlights(product: Product): Highlight[] {
       .map(({ label, value }) => [label.toLowerCase(), value]),
   );
   const get = (...labels: string[]) =>
-    labels.map((label) => specs.get(label)).find((value) => value !== undefined);
+    labels
+      .map((label) => specs.get(label))
+      .find((value) => value !== undefined);
 
   const highlights: Highlight[] = [];
-  const add = (icon: IconName, title: string) => highlights.push({ icon, title });
+  const add = (icon: IconName, title: string) =>
+    highlights.push({ icon, title });
 
   const battery = get("bateria");
-  if (battery?.toLowerCase().includes("lítio")) add("battery", "Bateria de lítio");
+  if (battery?.toLowerCase().includes("lítio"))
+    add("battery", "Bateria de lítio");
   if (battery?.toLowerCase().includes("removível")) {
     add("battery-removable", "Bateria removível");
   }
@@ -172,7 +178,11 @@ export function getProductHighlights(product: Product): Highlight[] {
   else if (nfcBand) add("nfc", "Pulseira NFC");
 
   const panel = get("painel");
-  if (panel) add("panel", `Painel ${panel.toLowerCase() === "led" ? "LED" : lowerFirst(panel)}`);
+  if (panel)
+    add(
+      "panel",
+      `Painel ${panel.toLowerCase() === "led" ? "LED" : lowerFirst(panel)}`,
+    );
 
   const headlight = get("farol");
   if (headlight) add("light", `Farol ${lowerFirst(headlight)}`);
@@ -180,7 +190,8 @@ export function getProductHighlights(product: Product): Highlight[] {
 
   const frontShock = get("amortecedor dianteiro");
   const rearShock = get("amortecedor traseiro");
-  if (frontShock && rearShock) add("suspension", "Amortecedor dianteiro e traseiro");
+  if (frontShock && rearShock)
+    add("suspension", "Amortecedor dianteiro e traseiro");
   else if (frontShock) add("suspension", "Amortecedor dianteiro");
   else if (rearShock) add("suspension", "Amortecedor traseiro");
 
@@ -210,7 +221,10 @@ export default function ProductHighlights({ product }: { product: Product }) {
   }
 
   return (
-    <section className="product-highlights" aria-labelledby="product-highlights-title">
+    <section
+      className="product-highlights"
+      aria-labelledby="product-highlights-title"
+    >
       <div className="product-highlights-inner">
         <div className="product-highlights-heading">
           <p className="eyebrow">

@@ -7,7 +7,10 @@ import { CARD_BRANDS, CardBrandIcon, CashIcon, PixIcon } from "./payment-icons";
 
 export default function PaymentOptions() {
   return (
-    <section className="payment-options" aria-labelledby="payment-options-title">
+    <section
+      className="payment-options"
+      aria-labelledby="payment-options-title"
+    >
       <div className="payment-options-inner">
         <div className="payment-options-heading">
           <p className="eyebrow eyebrow-light">

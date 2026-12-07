@@ -16,10 +16,12 @@ export function getRecommendations(current: Product) {
   const currentPrice = parsePrice(current.price);
   const priceDistance = (product: Product) => {
     const price = parsePrice(product.price);
-    if (currentPrice === null || price === null) return Number.POSITIVE_INFINITY;
+    if (currentPrice === null || price === null)
+      return Number.POSITIVE_INFINITY;
     return Math.abs(price - currentPrice);
   };
-  const byPrice = (a: Product, b: Product) => priceDistance(a) - priceDistance(b);
+  const byPrice = (a: Product, b: Product) =>
+    priceDistance(a) - priceDistance(b);
 
   const sameCategory = others
     .filter((product) => product.category === current.category)
@@ -34,7 +36,11 @@ export function getRecommendations(current: Product) {
   };
 }
 
-export default function ProductRecommendations({ product }: { product: Product }) {
+export default function ProductRecommendations({
+  product,
+}: {
+  product: Product;
+}) {
   const { hasSameCategory, items } = getRecommendations(product);
   if (items.length === 0) return null;
 
@@ -50,7 +56,9 @@ export default function ProductRecommendations({ product }: { product: Product }
               <span /> Recomendados para você
             </p>
             <h2 id="recommendations-title">
-              {hasSameCategory ? "Modelos parecidos" : "Você também pode gostar"}
+              {hasSameCategory
+                ? "Modelos parecidos"
+                : "Você também pode gostar"}
             </h2>
           </div>
           <p className="section-intro">
