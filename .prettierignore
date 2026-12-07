@@ -1,0 +1,19 @@
+# Gerados ou de terceiros
+.next/
+out/
+build/
+next-env.d.ts
+package-lock.json
+skills-lock.json
+
+# Fotos e arquivos estáticos
+public/
+
+# Imagens de referência (só locais)
+referencias/
+
+# Arquivos de agentes (AGENTS.md é reescrito pelo `next dev`)
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md

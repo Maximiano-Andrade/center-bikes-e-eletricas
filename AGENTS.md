@@ -5,7 +5,8 @@ Site vitrine de scooters e bicicletas elétricas da loja Center Bikes e Elétric
 ## Stack
 
 - Next.js (App Router, em `src/app`), React, TypeScript e ESLint
-- Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`
+- Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run lint:fix`, `npm run format`, `npm run format:check`
+- Formatação com Prettier (config padrão em `.prettierrc.json`); o ESLint usa `eslint-config-prettier` para não brigar com ele. Rode `npm run format` e `npm run lint` antes de commitar.
 - A versão do Next.js usada aqui tem mudanças em relação às anteriores. Consulte `node_modules/next/dist/docs/` antes de escrever código.
 
 ## Produtos
